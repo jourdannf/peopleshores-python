@@ -4,7 +4,7 @@ class Car(metaclass=ABCMeta):
     def __init__(self, speed, top_speed, license_res):
         self.speed = speed
         self.topSpeed = top_speed
-        self.licensRes = license_res
+        self.license_res = license_res
 
     def accelerate(self, amount):
         if (self.speed + amount > self.topSpeed):
