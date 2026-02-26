@@ -17,12 +17,24 @@ class ParkingGarage(object):
 
     def park_car(self, car_parking):
         for spot in self.parking_spots:
+            if spot.car_assigned == car_parking:
+                print("This car is already in a parking spot")
+                return
+            
             if spot.car_assigned is None:
                 print(car_parking.license_res, "has been assigned to parking spot", spot.id, sep=" ")
                 spot.car_assigned = car_parking
                 return spot.id
 
         print("There are currently no parking spots available car", car_parking.license_res)
+
+    def unpark_car(self, car_unparking):
+        for spot in self.parking_spots:
+            if spot.car_assigned == car_unparking:
+                spot.car_assigned = None
+                print(car_unparking.license_res + " has been unparked from " + str(spot.id))
+                return
+        print(car_unparking.license_res + " never parked in our parking lot.")
 
 
 ps1 = ParkingSpot(1, None)
@@ -32,8 +44,7 @@ ps4 = ParkingSpot(4, None)
 
 parking_spots_list = [ps1, ps2, ps3, ps4]
 
-c1 = LuxuryCar(30, 100, 'DS87478', 80)
-print(c1)
+# c1 = LuxuryCar(30, 100, 'DS87478', 80)
 # c2 = SportsCar(59, 150, 'HE48934', 100)
 # c3 = FamilyCar(20, 100, 'OE58754')
 # c4 = FamilyCar(50, 100, 'KD88979')
@@ -47,7 +58,7 @@ pg = ParkingGarage(parking_spots_list)
 # pg.park_car(c2)
 # pg.park_car(c4)
 
-cars_in_lot = []
+cars_available = []
 
 while True:
     option = int(input("""
@@ -75,23 +86,48 @@ while True:
 
         if car_type == 1:
             #Need speed, top speed, license registration
-            cars_in_lot.append(FamilyCar(speed, top_speed, license_res))
+            cars_available.append(FamilyCar(speed, top_speed, license_res))
         elif car_type == 2:
             leather_quality = int(input("What's the leather quality of your " + car_chosen + " (Enter a number from 1-100): "))
-            cars_in_lot.append(LuxuryCar(speed, top_speed, license_res, leather_quality))
+            cars_available.append(LuxuryCar(speed, top_speed, license_res, leather_quality))
         elif car_type == 3:
             cleanliness = int(input("What's the cleanliness of your " + car_chosen + " (Enter a number from 1-100): "))
-            cars_in_lot.append(SportsCar(speed, top_speed, license_res, cleanliness))
+            cars_available.append(SportsCar(speed, top_speed, license_res, cleanliness))
         elif car_type == 4:
             leather_quality = int(input("What's the leather quality of your " + car_chosen + " (Enter a number from 1-100): "))
             cleanliness = int(input("What's the cleanliness of your " + car_chosen + " (Enter a number from 1-100): "))
-            cars_in_lot.append(LuxurySportsCar(speed, top_speed, license_res, leather_quality, cleanliness))
+            cars_available.append(LuxurySportsCar(speed, top_speed, license_res, leather_quality, cleanliness))
         else:
             print("That's not a car type that's available")
 
-        print(cars_in_lot)
+    if option == 2:
+        if len(cars_available) == 0:
+            print("There are no cars available to park")
+            continue;
         
-    
+        print ("Cars Available to Park:")
+
+        for i in range(len(cars_available)):
+            print(i + 1, cars_available[i], sep=". ")
+        
+        car_pos = int(input("Which car would you like to park?" ))
+
+        pg.park_car(cars_available[car_pos - 1])
+
+    if option == 3:
+        if len(cars_available) == 0:
+            print("There are no cars available to unpark")
+            continue;
+        
+        print ("Cars Available to Unpark:")
+
+        for i in range(len(cars_available)):
+            print(i + 1, cars_available[i], sep=". ")
+
+        car_pos = int(input("Which car would you like to park?" ))
+
+        pg.unpark_car(cars_available[car_pos - 1])
+        
     if option == 4:
         break
 

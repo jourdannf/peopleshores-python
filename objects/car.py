@@ -24,9 +24,6 @@ class Car(metaclass=ABCMeta):
         print ("It will cost $100")
 
 class FamilyCar(Car):
-
-    # def __str__(self):
-    #     return super().__str__()
                    
     def oil_up_car(self):
         print("""Family car is being tuned up... 
