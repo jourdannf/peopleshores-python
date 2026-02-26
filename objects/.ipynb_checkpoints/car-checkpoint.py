@@ -6,6 +6,9 @@ class Car(metaclass=ABCMeta):
         self.topSpeed = top_speed
         self.license_res = license_res
 
+    def __str__(self):
+        return 'Car[' + self.license_res + ']'
+
     def accelerate(self, amount):
         if (self.speed + amount > self.topSpeed):
             print("The speed you want to accelerate to exceeds the limit of the vehicle")
@@ -21,6 +24,9 @@ class Car(metaclass=ABCMeta):
         print ("It will cost $100")
 
 class FamilyCar(Car):
+
+    # def __str__(self):
+    #     return super().__str__()
                    
     def oil_up_car(self):
         print("""Family car is being tuned up... 
