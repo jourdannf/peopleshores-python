@@ -1,8 +1,8 @@
 from abc import ABCMeta, abstractmethod
 
 class Car(metaclass=ABCMeta):
-    def __init__(self, speed, top_speed, license_res):
-        self.speed = speed
+    def __init__(self, top_speed, license_res):
+        self.speed = 0
         self.topSpeed = top_speed
         self.license_res = license_res
 
@@ -34,7 +34,7 @@ class FamilyCar(Car):
     
 
 class LuxuryCar(Car):
-    def __init__(self, speed, topSpeed, licesnse_res, leather_quality):
+    def __init__(self, topSpeed, licesnse_res, leather_quality):
         super().__init__(speed, topSpeed, licesnse_res)
         self.leather_quality = leather_quality
 
@@ -57,7 +57,7 @@ class LuxuryCar(Car):
         print("Playing", movie_title, "in the car", sep=" ")
 
 class SportsCar(Car):
-    def __init__(self, speed, topSpeed, licesnse_res, cleanliness):
+    def __init__(self, topSpeed, licesnse_res, cleanliness):
         super().__init__(speed, topSpeed, licesnse_res)
         self.cleanliness = cleanliness
 
@@ -75,7 +75,7 @@ class SportsCar(Car):
             super().clean_car()
 
 class LuxurySportsCar(SportsCar, LuxuryCar):
-    def __init__(self, speed, topSpeed, licesnce_res, leather_quality, cleanliness):
+    def __init__(self, topSpeed, licesnce_res, leather_quality, cleanliness):
         LuxuryCar.__init__(self, speed, topSpeed, licesnce_res, leather_quality);
         self.cleanliness = cleanliness
     
